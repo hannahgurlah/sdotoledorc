@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Schools Division of Toledo City Research Congress 2026",
+  title: "Division Management Research Congress 2026",
   description:
-    "Official event portal for the Schools Division of Toledo City Research Congress 2026 on December 7, 2026, hosted by DepEd Schools Division of Toledo City.",
+    "Official event portal for the Division Management Research Congress 2026 on December 7, 2026, hosted by DepEd Schools Division of Toledo City.",
 };
 
 export default function RootLayout({

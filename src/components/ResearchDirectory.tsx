@@ -1,15 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BookOpen, Clock, FileText, Search } from "lucide-react";
+import { BookOpen, Clock, FileText, MessageSquare, Search } from "lucide-react";
 import type { ResearchEntry } from "@/data/congressData";
 
 const TRACKS = [
   "All Tracks",
   "Teaching & Learning",
   "Governance & Leadership",
-  "Child Protection & Wellness",
-  "Inclusive Education & DRRM",
+  "Inclusive Education & ARAL",
 ] as const;
 
 export default function ResearchDirectory({ items }: { items: ResearchEntry[] }) {
@@ -23,8 +22,10 @@ export default function ResearchDirectory({ items }: { items: ResearchEntry[] })
       const matchesQuery =
         !q ||
         item.title.toLowerCase().includes(q) ||
-        item.code.toLowerCase().includes(q) ||
+        item.sequence.toLowerCase().includes(q) ||
         item.presenter.toLowerCase().includes(q) ||
+        item.schoolOrOffice.toLowerCase().includes(q) ||
+        item.reactor.toLowerCase().includes(q) ||
         item.track.toLowerCase().includes(q) ||
         item.format.toLowerCase().includes(q);
       return matchesTrack && matchesQuery;
@@ -60,7 +61,7 @@ export default function ResearchDirectory({ items }: { items: ResearchEntry[] })
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search BERF, title, or track..."
+            placeholder="Search title, researcher, school..."
             aria-label="Search research papers"
             className="w-full pl-10 pr-4 py-2 rounded-xl border border-red-200 bg-white text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent"
           />
@@ -79,10 +80,13 @@ export default function ResearchDirectory({ items }: { items: ResearchEntry[] })
               className="group rounded-2xl border border-red-100 bg-white p-5 shadow-sm hover:shadow-md hover:border-red-300 transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center mb-3">
+                <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="inline-flex items-center gap-1.5 rounded-md bg-red-50 px-2.5 py-1 text-xs font-bold text-red-800 border border-red-200">
                     <FileText className="w-3.5 h-3.5 text-red-600" />
                     {item.format}
+                  </span>
+                  <span className="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-700">
+                    {item.sequence}
                   </span>
                 </div>
 
@@ -90,8 +94,15 @@ export default function ResearchDirectory({ items }: { items: ResearchEntry[] })
                   {item.title}
                 </h3>
 
-                <p className="mt-2 text-sm text-stone-600 font-medium">{item.presenter}</p>
+                <p className="mt-2.5 text-sm text-stone-700 font-semibold">{item.presenter}</p>
                 <p className="text-xs text-stone-500 mt-0.5">{item.schoolOrOffice}</p>
+
+                <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-red-50/70 px-2.5 py-1 text-xs text-red-900">
+                  <MessageSquare className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                  <span>
+                    <span className="font-semibold">Reactor:</span> {item.reactor}
+                  </span>
+                </div>
               </div>
 
               <div className="mt-4 pt-3.5 border-t border-red-50 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
@@ -99,7 +110,7 @@ export default function ResearchDirectory({ items }: { items: ResearchEntry[] })
                   <BookOpen className="w-3.5 h-3.5" />
                   {item.track}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-stone-500">
+                <span className="inline-flex items-center gap-1.5 text-stone-500 font-medium">
                   <Clock className="w-3.5 h-3.5 text-red-400" />
                   {item.timeSlot}
                 </span>
