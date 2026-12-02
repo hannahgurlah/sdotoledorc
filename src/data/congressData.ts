@@ -266,7 +266,7 @@ export const PANEL_MEMBERS: PanelMember[] = [
     unit: "CES, Quality Assurance Division (QAD)",
     focusArea: "Quality Assurance, Research Rigor & Standards",
     assignee: "Dr. Benjamin D. Tiongson",
-    image: "/images/member-placeholder.svg",
+    image: "/images/tiongson.png",
   },
   {
     id: "panel-2",
@@ -274,7 +274,7 @@ export const PANEL_MEMBERS: PanelMember[] = [
     unit: "CES, Policy, Planning and Research Division (PPRD)",
     focusArea: "Policy Alignment, Research Impact & Awarding Challenge",
     assignee: "Dr. Helen Sabino",
-    image: "/images/member-placeholder.svg",
+    image: "/images/sabino.png",
   },
   {
     id: "panel-3",
@@ -282,7 +282,7 @@ export const PANEL_MEMBERS: PanelMember[] = [
     unit: "Regional Research Coordinator, PPRD",
     focusArea: "Methodology, Data Analysis & Research Evaluation",
     assignee: "Dr. Shenna Mae T. Comighud",
-    image: "/images/member-placeholder.svg",
+    image: "/images/cominghud.jpg",
   },
 ];
 

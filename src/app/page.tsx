@@ -243,7 +243,7 @@ export default function HomePage() {
                     <div className="flex items-center justify-between gap-3 mb-4">
                       <Image
                         src={member.image}
-                        alt={`${member.assignee} photo placeholder`}
+                        alt={member.assignee}
                         width={64}
                         height={64}
                         className="w-16 h-16 rounded-2xl object-cover border border-red-200 bg-red-50"
