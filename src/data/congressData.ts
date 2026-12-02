@@ -52,6 +52,14 @@ export interface CommitteeMember {
   image: string;
 }
 
+export interface SdricMember {
+  id: string;
+  name: string;
+  position: string;
+  committeeRole?: string;
+  image: string;
+}
+
 export interface ProgramSubItem {
   activity: string;
   facilitator: string;
@@ -510,4 +518,127 @@ export const PROGRAM_SCHEDULE: ProgramItem[] = [
       { activity: "DepEd Toledo City Hymn", facilitator: "AVP" },
     ],
   },
+];
+
+export const SDRIC_LEADERSHIP: SdricMember[] = [
+  {
+    id: "sdric-lead-1",
+    name: "Joseph Irwin A. Lagura, PhD, CESO V",
+    position: "Schools Division Superintendent",
+    image: "/images/lagura.png",
+  },
+  {
+    id: "sdric-lead-2",
+    name: "Faustino N. Toradio, PhD",
+    position: "Assistant Schools Division Superintendent",
+    committeeRole: "SDRIC Chairman",
+    image: "/images/asds.png",
+  },
+  {
+    id: "sdric-lead-3",
+    name: "Gemma Gay T. Alvez, EdD",
+    position: "CES, SGOD",
+    committeeRole: "Co-Chairman, SDRIC",
+    image: "/images/alvez.png",
+  },
+  {
+    id: "sdric-lead-4",
+    name: "Ma. Kenneth S. Nengasca, EdD",
+    position: "CES, CID",
+    committeeRole: "Co-Chairman",
+    image: "/images/nengasca.png",
+  },
+];
+
+export const SDRIC_MEMBERS: SdricMember[] = [
+  {
+    id: "sdric-mem-1",
+    name: "Ricardo D. Bahena",
+    position: "EPSVR — Math",
+    image: "/images/bahena.png",
+  },
+  {
+    id: "sdric-mem-2",
+    name: "Jesyl Ruiz",
+    position: "EPSVR — English",
+    image: "/images/ruiz.png",
+  },
+  {
+    id: "sdric-mem-3",
+    name: "Dr. Eden C. Lequigan",
+    position: "EPSVR — LRMS",
+    image: "/images/lequigan.png",
+  },
+  {
+    id: "sdric-mem-4",
+    name: "Dr. Irene A. Bariquit",
+    position: "EPSVR — SGOD",
+    committeeRole: "Head Secretariat",
+    image: "/images/bariquit.png",
+  },
+  {
+    id: "sdric-mem-5",
+    name: "Geraldo D. Laña",
+    position: "EPSVR — Science",
+    image: "/images/lana.png",
+  },
+  {
+    id: "sdric-mem-6",
+    name: "Geramie T. Ybañez",
+    position: "Accountant",
+    committeeRole: "Finance",
+    image: "/images/ybanez.jpg",
+  },
+  {
+    id: "sdric-mem-7",
+    name: "Maria Fe L. Divera",
+    position: "SEPS — M and E",
+    committeeRole: "Technical Assistant",
+    image: "/images/divera.jpg",
+  },
+  {
+    id: "sdric-mem-8",
+    name: "Jeffrey C. Lacson",
+    position: "SEPS I — HRD",
+    committeeRole: "Secretariat Member",
+    image: "/images/lacson.png",
+  },
+  {
+    id: "sdric-mem-9",
+    name: "Darwin Bravante",
+    position: "EPS II — M and E",
+    committeeRole: "Technical Assistant",
+    image: "/images/bravante.jpg",
+  },
+  {
+    id: "sdric-mem-10",
+    name: "Edwin Jo M. Jardin",
+    position: "EPS II — HRD",
+    committeeRole: "Secretariat Member",
+    image: "/images/jardin.png",
+  },
+  {
+    id: "sdric-mem-11",
+    name: "Maribel B. Zamora",
+    position: "SEPS — Planning and Research",
+    committeeRole: "Division Research Coordinator",
+    image: "/images/zamora.png",
+  },
+  {
+    id: "sdric-mem-12",
+    name: "Kerhstine Paula Sundo",
+    position: "Planning Officer III",
+    image: "/images/member-placeholder.svg",
+  },
+];
+
+export const SDRIC_ROLES_AND_FUNCTIONS: string[] = [
+  "Provide directions on research initiatives through the national and local Basic Education Research Agenda, and other identified priority research areas in the division;",
+  "Evaluate and approve research proposals and other related research initiatives from the schools and community learning centers (CLCs) to be funded under BERF;",
+  "Evaluate and approve research proposals and other related research initiatives within the schools division to be funded by other fund sources;",
+  "Forge partnerships with academic and research institutions, government agencies, and other DepEd offices on education research initiatives and projects;",
+  "Prepare and submit reports to the RRC on all research initiatives conducted in the division from all fund sources;",
+  "Resolve emerging issues on the management and conduct of research;",
+  "Ensure that cost estimates fall under the existing accounting and auditing rules and regulations; and",
+  "Endorse approved school level proposals to the Regional Office for confirmation and release of funds under BERF.",
 ];

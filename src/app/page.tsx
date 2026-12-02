@@ -3,10 +3,12 @@ import {
   Award,
   BookOpen,
   CalendarDays,
+  ClipboardList,
   Handshake,
   Heart,
   MapPin,
   Mic,
+  ShieldCheck,
   UserCheck,
 } from "lucide-react";
 import CountdownTimer from "@/components/CountdownTimer";
@@ -17,6 +19,9 @@ import {
   PANEL_MEMBERS,
   PROGRAM_SCHEDULE,
   RESEARCH_LIST,
+  SDRIC_LEADERSHIP,
+  SDRIC_MEMBERS,
+  SDRIC_ROLES_AND_FUNCTIONS,
 } from "@/data/congressData";
 
 export default function HomePage() {
@@ -57,6 +62,9 @@ export default function HomePage() {
             </a>
             <a href="#program" className="hover:text-red-700 transition-colors">
               Program Matrix
+            </a>
+            <a href="#sdric" className="hover:text-red-700 transition-colors">
+              SDRIC
             </a>
             <a href="#pru" className="hover:text-red-700 transition-colors">
               PRU
@@ -115,7 +123,6 @@ export default function HomePage() {
                     <span>{EVENT_INFO.location}</span>
                   </div>
                 </div>
-
               </div>
 
               <div className="lg:col-span-5">
@@ -334,6 +341,110 @@ export default function HomePage() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Schools Division Research and Innovation Committee (SDRIC) Section */}
+        <section id="sdric" className="bg-red-50/70 border-t border-red-100">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+            <div className="mb-8">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-red-700 mb-2">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Governance &amp; Oversight</span>
+              </div>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+                Schools Division Research and Innovation Committee
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-stone-600 max-w-2xl">
+                Division leadership, secretariat, technical assistants, and education program
+                supervisors guiding research and innovation in DepEd Toledo City.
+              </p>
+            </div>
+
+            {/* SDRIC Leadership */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+              {SDRIC_LEADERSHIP.map((leader) => (
+                <div
+                  key={leader.id}
+                  className="rounded-2xl border border-red-200 bg-white p-5 shadow-sm flex flex-col justify-between"
+                >
+                  <div>
+                    <Image
+                      src={leader.image}
+                      alt={leader.name}
+                      width={64}
+                      height={64}
+                      className="w-16 h-16 rounded-2xl object-cover border border-red-200 bg-red-50 mb-4"
+                    />
+                    <h3 className="text-base font-bold text-stone-900 leading-snug">
+                      {leader.name}
+                    </h3>
+                    <p className="mt-1 text-xs font-medium text-stone-600">
+                      {leader.position}
+                    </p>
+                  </div>
+                  {leader.committeeRole ? (
+                    <div className="mt-3 pt-3 border-t border-red-50">
+                      <span className="inline-flex items-center rounded-md bg-red-50 border border-red-200 px-2.5 py-1 text-xs font-bold text-red-800">
+                        {leader.committeeRole}
+                      </span>
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+
+            {/* SDRIC Members */}
+            <div className="mb-10">
+              <h3 className="text-sm font-bold uppercase tracking-widest text-red-800 mb-4">
+                Committee Members
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {SDRIC_MEMBERS.map((member) => (
+                  <div
+                    key={member.id}
+                    className="rounded-2xl border border-red-100 bg-white p-4 shadow-sm flex items-center gap-4"
+                  >
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      width={56}
+                      height={56}
+                      className="w-14 h-14 rounded-xl object-cover border border-red-200 bg-red-50 shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-bold text-stone-900 leading-snug">
+                        {member.name}
+                      </h4>
+                      <p className="text-xs text-stone-600 mt-0.5">{member.position}</p>
+                      {member.committeeRole ? (
+                        <span className="inline-block mt-1.5 rounded-md bg-red-50 border border-red-200 px-2 py-0.5 text-[11px] font-semibold text-red-800">
+                          {member.committeeRole}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Roles and Functions of the SDRIC */}
+            <div className="rounded-3xl border border-red-200 bg-white p-6 sm:p-8 shadow-sm">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-red-700 mb-2">
+                <ClipboardList className="w-4 h-4" />
+                <span>Mandate</span>
+              </div>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 mb-4">
+                Roles and Functions of the SDRIC
+              </h3>
+              <ol className="space-y-2.5 text-sm text-stone-700 list-decimal list-inside leading-relaxed">
+                {SDRIC_ROLES_AND_FUNCTIONS.map((role, index) => (
+                  <li key={index} className="pl-1">
+                    {role}
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
